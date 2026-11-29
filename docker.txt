@@ -1,0 +1,3 @@
+# dynamically connect and disconnect container to/from a network
+docker network connect    my-network my-container
+docker network disconnect my-network my-container
