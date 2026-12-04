@@ -31,3 +31,6 @@ Ciphers aes256-gcm@openssh.com
 
 # open SSH and sudo to interactive shell immediately:
 ssh -t host.name sudo -i
+
+# post-quantum key generation (WIP)
+ssh-keygen -t mldsa44-ed25519 -f ~/.ssh/id_mldsa44_ed25519
