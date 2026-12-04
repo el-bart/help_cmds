@@ -4,14 +4,14 @@ openssl req -x509 -nodes -days 365 -newkey rsa:4096 -keyout key.pem -out cert.pe
 # generate new key and cert
 openssl req -x509 -nodes -days 365 -newkey rsa:4096 -keyout key.pem -out cert.pem -subj "/C=PL/ST=State/L=City/O=Org/OU=Unit/CN=example.com"
 
-# print out certificate in a human-readable form
-openssl x509 -in mycert.pem -noout -text
-
 # convert PEM to PFX: because microsoft - that's why...
 openssl pkcs12 -export -out host.pfx -inkey host.key -in host.crt
 
 # get certificate(chain) of a remote service
 openssl s_client -connect "some.test.hostname:443" < /dev/null
+
+# print out certificate in a human-readable form
+openssl x509 -noout -text -in mycert.pem
 
 # decoding CRLs
 openssl crl -inform PEM -text -noout -in crl.pem
