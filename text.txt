@@ -1,0 +1,4 @@
+# convert epub to text:
+pandoc --to plain input.epub > output.txt
+# other formats:
+pandoc --list-output-formats
