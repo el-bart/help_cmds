@@ -292,3 +292,12 @@ lsusb | grep -i camera
 
 # remove USB drive via monitor:
 (qemu) device_del usb0
+
+
+# add a directory via VVFAT backend:
+(qemu) drive_add 0 if=none,id=share,file=fat:rw:./directory/to/share,format=raw
+(qemu) device_add usb-storage,id=sharedev,drive=share,bus=usb-bus.0
+
+# and ro remove it:
+(qemu) drive_del share
+(qemu) device_del sharedev
