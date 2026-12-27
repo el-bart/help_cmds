@@ -282,3 +282,13 @@ chroot /mnt/disk/ /bin/bash
 tree /dev/bus/usb/
 # or (for web cams):
 lsusb | grep -i camera
+
+
+# add qcow2 image as USB drive via monitor:
+(qemu) drive_add 0 if=none,id=usb0,file=thumb.qcow2,format=qcow2
+(qemu) device_add usb-storage,id=usb0,drive=usb0
+# or, if the above does not show up (e.g. WinXP...) try instead:
+(qemu) device_add usb-storage,id=usb0,drive=usb0,bus=usb-bus.0
+
+# remove USB drive via monitor:
+(qemu) device_del usb0
