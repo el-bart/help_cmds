@@ -21,3 +21,8 @@ tar --create --verbatim-files-from -T args_and_files.txt --file out.tar file1 di
 
 # compress with 7z, with password (-p == prompt), and encrypt header (-mhe=on), too:
 7z a -t7z -mhe=on -p output.7z src_dir/
+
+# extract only a given file / path from the archive:
+tar xvf archive.tar 'path/to/filename'
+# extract all files matching a given wildcard(s):
+tar xvf archive.tar --wildcards '*filename*'
