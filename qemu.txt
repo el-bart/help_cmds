@@ -244,6 +244,12 @@ savevm some_label
 # restore state from tag
 loadvm some_label
 
+# to start VM in stopped state:
+qemu ... -S
+# then load required snapshot and continue (from monitor):
+(qemu) loadvm my_state
+(qemu) cont
+
 # list tags
 info snapshots
 
