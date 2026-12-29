@@ -1,0 +1,2 @@
+# overwrite first 666 bytes of file.dst with bytes from file.src:
+dd if=file.src  of=file.dst bs=666 count=1 iflag=fullblock conv=notrunc
