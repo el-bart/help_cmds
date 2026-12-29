@@ -12,3 +12,6 @@ dpkg-reconfigure keyboard-configuration
 
 # pick language, etc. interactively
 dpkg-reconfigure locales
+
+# to change keymap on a running X11 session:
+setxkbmap pl
